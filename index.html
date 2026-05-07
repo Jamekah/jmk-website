@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JMK IT Solutions — Empowering PNG Businesses Through Technology</title>
+<meta name="description" content="JMK IT Solutions is a Port Moresby-based technology company helping Papua New Guinea businesses adopt modern AI, web, mobile, and database solutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ─────────────────────────────────────────────
+     RESET & BASE
+  ───────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1D3A;
+    --navy-deep: #060F22;
+    --navy-mid: #122248;
+    --navy-light: #1E2F5C;
+    --gold: #C9A040;
+    --gold-light: #E8C56A;
+    --gold-deep: #A07F2C;
+    --cyan: #38BDF8;
+    --cyan-soft: #7DD3FC;
+    --white: #FFFFFF;
+    --off-white: #F8F6F0;
+    --text-dark: #0F1729;
+    --text-muted: #4A5568;
+    --text-light: #94A3B8;
+
+    --max-width: 1200px;
+    --section-py: 6rem;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  .container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+
+  .serif { font-family: 'Cormorant Garamond', serif; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.9rem;
+    display: inline-block;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 1px;
+    background: var(--gold);
+    vertical-align: middle;
+    margin-right: 0.7rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .section-subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.75;
+  }
+
+  /* Reveal-on-scroll */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─────────────────────────────────────────────
+     NAVIGATION
+  ───────────────────────────────────────────── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+  }
+  .nav.scrolled {
+    background: rgba(11, 29, 58, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(201, 160, 64, 0.15);
+  }
+  .nav-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--white);
+  }
+  .nav-logo {
+    width: 38px; height: 38px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.95rem;
+  }
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.85);
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    padding: 0.6rem 1.3rem;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.25s ease;
+  }
+  .nav-cta:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+  .nav-toggle { display: none; color: var(--white); font-size: 1.4rem; }
+
+  /* ─────────────────────────────────────────────
+     HERO
+  ───────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 50%, var(--navy-mid) 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+  }
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: auto;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201, 160, 64, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201, 160, 64, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .hero-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 8rem 1.5rem 4rem;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 1rem;
+    background: rgba(201, 160, 64, 0.12);
+    border: 1px solid rgba(201, 160, 64, 0.3);
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.8rem;
+  }
+  .hero-eyebrow .dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.3); }
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 6.5vw, 5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    max-width: 920px;
+  }
+  .hero h1 .accent {
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .hero-subtitle {
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.78);
+    max-width: 640px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.95rem 1.7rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(201, 160, 64, 0.3);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: var(--gold);
+  }
+  .btn .arrow { transition: transform 0.25s; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    max-width: 600px;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hero-scroll .line {
+    width: 1px; height: 28px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ─────────────────────────────────────────────
+     ABOUT
+  ───────────────────────────────────────────── */
+  .about {
+    padding: var(--section-py) 0;
+    background: var(--white);
+    position: relative;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    aspect-ratio: 1 / 1.1;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201, 160, 64, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201, 160, 64, 0.06) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .about-visual::after {
+    content: '';
+    position: absolute;
+    width: 200%; height: 200%;
+    top: -50%; left: -50%;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(201, 160, 64, 0.08) 60deg, transparent 120deg);
+    animation: rotate 20s linear infinite;
+  }
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+  .about-mark {
+    position: relative;
+    z-index: 2;
+    width: 140px; height: 140px;
+    background: var(--gold);
+    border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 20px 60px rgba(201, 160, 64, 0.3);
+  }
+  .about-mark span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .about-tags {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .float-tag {
+    position: absolute;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201, 160, 64, 0.2);
+    backdrop-filter: blur(8px);
+    color: var(--gold-light);
+    padding: 0.5rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .float-tag:nth-child(1) { top: 12%; left: 8%; animation: float 6s ease-in-out infinite; }
+  .float-tag:nth-child(2) { top: 22%; right: 6%; animation: float 7s ease-in-out infinite reverse; }
+  .float-tag:nth-child(3) { bottom: 28%; left: 4%; animation: float 5s ease-in-out infinite; }
+  .float-tag:nth-child(4) { bottom: 12%; right: 10%; animation: float 8s ease-in-out infinite reverse; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+  }
+  .about-text strong { color: var(--navy); font-weight: 500; }
+  .about-list {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .about-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+  }
+  .about-list-item .check {
+    width: 22px; height: 22px;
+    background: rgba(201, 160, 64, 0.12);
+    color: var(--gold-deep);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  /* ─────────────────────────────────────────────
+     SERVICES
+  ───────────────────────────────────────────── */
+  .services {
+    padding: var(--section-py) 0;
+    background: var(--off-white);
+    position: relative;
+  }
+  .section-head {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.3rem;
+  }
+  .service-card {
+    position: relative;
+    height: 320px;
+    background: var(--white);
+    border: 1px solid #ECEAE2;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: default;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(11, 29, 58, 0.12);
+    border-color: rgba(201, 160, 64, 0.4);
+  }
+  .service-front {
+    padding: 2rem 1.8rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.3s ease;
+  }
+  .service-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    transition: all 0.4s ease;
+  }
+  .service-card:hover .service-icon {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--navy);
+  }
+  .service-icon svg { width: 26px; height: 26px; }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.7rem;
+    line-height: 1.2;
+  }
+  .service-tagline {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    flex-grow: 1;
+  }
+  .service-hint {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.75;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover .service-hint { opacity: 0; }
+  .service-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: var(--white);
+    padding: 2rem 1.8rem;
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .service-back::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--cyan) 100%);
+  }
+  .service-card:hover .service-back { transform: translateY(0); }
+  .service-back h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+  .service-back p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.7;
+    flex-grow: 1;
+  }
+  .service-tech {
+    margin-top: 1.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .service-tech span {
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.25rem 0.6rem;
+    background: rgba(201, 160, 64, 0.15);
+    border: 1px solid rgba(201, 160, 64, 0.3);
+    color: var(--gold-light);
+    border-radius: 4px;
+  }
+
+  /* ─────────────────────────────────────────────
+     TECH STACK
+  ───────────────────────────────────────────── */
+  .tech {
+    padding: var(--section-py) 0;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .tech::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201, 160, 64, 0.05) 0%, transparent 70%);
+    transform: translateY(-50%);
+  }
+  .tech::after {
+    content: '';
+    position: absolute;
+    top: 50%; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.04) 0%, transparent 70%);
+    transform: translateY(-50%);
+  }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .tech-card {
+    background: var(--white);
+    border: 1px solid #ECEAE2;
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 130px;
+    justify-content: center;
+  }
+  .tech-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px rgba(11, 29, 58, 0.08);
+  }
+  .tech-logo {
+    width: 36px; height: 36px;
+    object-fit: contain;
+    transition: transform 0.3s;
+    filter: grayscale(20%);
+    opacity: 0.92;
+  }
+  .tech-card:hover .tech-logo {
+    transform: scale(1.1);
+    filter: grayscale(0);
+    opacity: 1;
+  }
+  .tech-card .tech-fallback {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .tech-name {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    letter-spacing: 0.02em;
+  }
+
+  /* ─────────────────────────────────────────────
+     CONTACT / LOCATION
+  ───────────────────────────────────────────── */
+  .contact {
+    padding: var(--section-py) 0;
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201, 160, 64, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201, 160, 64, 0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    pointer-events: none;
+  }
+  .contact .section-title { color: var(--white); }
+  .contact .section-subtitle { color: rgba(255,255,255,0.65); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .map-wrapper {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(201, 160, 64, 0.3);
+    aspect-ratio: 4 / 3;
+    background: var(--navy-mid);
+  }
+  .map-wrapper iframe {
+    width: 100%; height: 100%;
+    border: 0;
+    filter: grayscale(20%) contrast(1.05);
+  }
+  .map-pin {
+    position: absolute;
+    bottom: 1rem; left: 1rem;
+    background: rgba(11, 29, 58, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(201, 160, 64, 0.4);
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .map-pin .pin-icon {
+    width: 18px; height: 18px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .map-pin .pin-icon::after {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--navy);
+    border-radius: 50%;
+  }
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .contact-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 3px solid var(--gold);
+    border-radius: 10px;
+    padding: 1.4rem 1.5rem;
+    transition: all 0.3s ease;
+  }
+  .contact-card:hover {
+    background: rgba(255,255,255,0.06);
+    border-left-color: var(--gold-light);
+    transform: translateX(4px);
+  }
+  .contact-card .label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .contact-card .label svg { width: 14px; height: 14px; }
+  .contact-card .value {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.01em;
+  }
+  .contact-card .value a:hover { color: var(--gold-light); }
+  .contact-card .sub {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.3rem;
+  }
+
+  /* ─────────────────────────────────────────────
+     FOOTER
+  ───────────────────────────────────────────── */
+  .footer {
+    background: var(--navy-deep);
+    padding: 2rem 0;
+    border-top: 1px solid rgba(201, 160, 64, 0.15);
+  }
+  .footer-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.06em;
+  }
+  .footer-meta {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.05em;
+  }
+  .footer-meta .gold { color: var(--gold); }
+
+  /* ─────────────────────────────────────────────
+     RESPONSIVE
+  ───────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    :root { --section-py: 4.5rem; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { max-width: 380px; margin: 0 auto; }
+    .about-list { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.8rem; }
+    .stat-num { font-size: 1.6rem; }
+  }
+  @media (max-width: 600px) {
+    .hero-content { padding-top: 7rem; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .btn { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">
+      <div class="nav-logo">JMK</div>
+      <div class="nav-name">JMK IT Solutions</div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#tech">Technology</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="top">
+  <canvas class="hero-canvas" id="particleCanvas"></canvas>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      <span>Port Moresby · Papua New Guinea</span>
+    </div>
+    <h1>
+      Empowering PNG businesses through <span class="accent">intelligent technology</span>.
+    </h1>
+    <p class="hero-subtitle">
+      We design, build, and deploy modern digital solutions — from AI-powered automation to enterprise web platforms — helping local enterprises compete and thrive in a connected world.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn btn-primary">
+        Explore Our Services
+        <span class="arrow">→</span>
+      </a>
+      <a href="#contact" class="btn btn-ghost">
+        Start a Conversation
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Service Lines</div>
+      </div>
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Tech Stacks</div>
+      </div>
+      <div>
+        <div class="stat-num">PNG</div>
+        <div class="stat-label">Wide Reach</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-visual reveal">
+        <div class="about-tags">
+          <div class="float-tag">// AI Automation</div>
+          <div class="float-tag">{ Web } Apps</div>
+          <div class="float-tag">SaaS Platforms</div>
+          <div class="float-tag">&lt;/ Mobile&gt;</div>
+        </div>
+        <div class="about-mark">
+          <span>JMK</span>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <span class="section-label">About JMK IT Solutions</span>
+        <h2 class="section-title">Bridging the technology gap, one business at a time.</h2>
+        <p>
+          JMK IT Solutions is a Port Moresby-based technology company on a mission to bring world-class digital infrastructure to <strong>every business in Papua New Guinea</strong>. Many local enterprises have yet to fully harness the advancements in AI and modern technology — and that's precisely where we step in.
+        </p>
+        <p>
+          We partner with small businesses, mid-sized companies, and large corporations to design, build, and deploy systems that improve operational efficiency, unlock new revenue streams, and drive long-term competitive growth.
+        </p>
+        <div class="about-list">
+          <div class="about-list-item">
+            <span class="check">✓</span>
+            <span>AI-first development approach</span>
+          </div>
+          <div class="about-list-item">
+            <span class="check">✓</span>
+            <span>End-to-end digital delivery</span>
+          </div>
+          <div class="about-list-item">
+            <span class="check">✓</span>
+            <span>Modern, scalable architecture</span>
+          </div>
+          <div class="about-list-item">
+            <span class="check">✓</span>
+            <span>Local presence, global standards</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SERVICES ═══════════ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">What we offer</span>
+      <h2 class="section-title">Services built for the way modern businesses work.</h2>
+      <p class="section-subtitle">Hover over any service to see the technical breakdown of what we deliver and how we deliver it.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- Website Development -->
+      <div class="service-card reveal">
+        <div class="service-front">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 9h18M9 21V9"/>
+            </svg>
+          </div>
+          <h3>Website Development</h3>
+          <p class="service-tagline">Fast, responsive, conversion-focused websites that represent your brand professionally online.</p>
+          <div class="service-hint">Hover for details →</div>
+        </div>
+        <div class="service-back">
+          <h4>Technical Approach</h4>
+          <p>Custom-built websites using HTML5, CSS3, and modern JavaScript frameworks like React and Vue.js. SEO-optimised, mobile-first, with sub-2-second load times. We handle hosting setup, domain configuration, SSL, analytics, and ongoing performance optimisation.</p>
+          <div class="service-tech">
+            <span>HTML5</span><span>CSS3</span><span>React</span><span>Vue.js</span><span>WordPress</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Web Application Development -->
+      <div class="service-card reveal">
+        <div class="service-front">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
+            </svg>
+          </div>
+          <h3>Web Applications</h3>
+          <p class="service-tagline">Full-stack web platforms that automate processes and replace manual workflows with software.</p>
+          <div class="service-hint">Hover for details →</div>
+        </div>
+        <div class="service-back">
+          <h4>Technical Approach</h4>
+          <p>Full-stack web applications built on Laravel, Node.js, and modern front-end frameworks. RESTful and GraphQL APIs, role-based authentication, real-time features via WebSockets, and cloud-native deployment on Vercel or Laravel Cloud for elastic scaling.</p>
+          <div class="service-tech">
+            <span>Laravel</span><span>Node.js</span><span>REST API</span><span>WebSockets</span><span>OAuth</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile App Development -->
+      <div class="service-card reveal">
+        <div class="service-front">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="2"/>
+              <line x1="12" y1="18" x2="12" y2="18"/>
+            </svg>
+          </div>
+          <h3>Mobile Applications</h3>
+          <p class="service-tagline">Native-quality apps for iOS and Android that put your business in your customer's pocket.</p>
+          <div class="service-hint">Hover for details →</div>
+        </div>
+        <div class="service-back">
+          <h4>Technical Approach</h4>
+          <p>Cross-platform mobile applications built with React Native and Flutter for single-codebase deployment to iOS and Android. Push notifications, offline-first architecture, biometric authentication, in-app payments, and full app store submission and lifecycle management.</p>
+          <div class="service-tech">
+            <span>React Native</span><span>Flutter</span><span>iOS</span><span>Android</span><span>Firebase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Automation -->
+      <div class="service-card reveal">
+        <div class="service-front">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+            </svg>
+          </div>
+          <h3>AI Automation Agents</h3>
+          <p class="service-tagline">Intelligent agents that handle repetitive work — from customer support to data processing.</p>
+          <div class="service-hint">Hover for details →</div>
+        </div>
+        <div class="service-back">
+          <h4>Technical Approach</h4>
+          <p>Custom AI agents leveraging frontier LLMs — Anthropic Claude, OpenAI GPT, Google Gemini, and Kimi AI — orchestrated through agentic frameworks. Tool-use, function-calling, retrieval-augmented generation (RAG), and integration with your existing business systems for end-to-end workflow automation.</p>
+          <div class="service-tech">
+            <span>Claude</span><span>GPT</span><span>Gemini</span><span>RAG</span><span>Function Calling</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SaaS -->
+      <div class="service-card reveal">
+        <div class="service-front">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a4 4 0 0 1-4 4H7a5 5 0 0 1-1-9.9A5.5 5.5 0 0 1 16.5 8a4.5 4.5 0 0 1 4.5 4.5"/>
+            </svg>
+          </div>
+          <h3>Software-as-a-Service</h3>
+          <p class="service-tagline">Subscription-ready platforms with billing, multi-tenancy, and analytics built in from day one.</p>
+          <div class="service-hint">Hover for details →</div>
+        </div>
+        <div class="service-back">
+          <h4>Technical Approach</h4>
+          <p>Multi-tenant SaaS platforms with subscription billing (Stripe, PayPal), tenant isolation, role-based access control, usage analytics, and admin dashboards. Built on cloud infrastructure (Laravel Cloud, Vercel, Supabase) with auto-scaling, automated backups, and zero-downtime deployments.</p>
+          <div class="service-tech">
+            <span>Multi-tenant</span><span>Stripe</span><span>RBAC</span><span>Analytics</span><span>Auto-scale</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Database -->
+      <div class="service-card reveal">
+        <div class="service-front">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>
+            </svg>
+          </div>
+          <h3>Database Engineering</h3>
+          <p class="service-tagline">Schema design, optimisation, and ongoing management for fast, reliable data infrastructure.</p>
+          <div class="service-hint">Hover for details →</div>
+        </div>
+        <div class="service-back">
+          <h4>Technical Approach</h4>
+          <p>Relational and NoSQL database architecture using MySQL, PostgreSQL, MongoDB, Supabase, and Firebase. Schema design, query optimisation, indexing strategy, data migration from legacy systems, automated backups, replication, and 24/7 monitoring with alerting.</p>
+          <div class="service-tech">
+            <span>PostgreSQL</span><span>MySQL</span><span>Supabase</span><span>Firebase</span><span>MongoDB</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TECH STACK ═══════════ -->
+<section class="tech" id="tech">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Our toolkit</span>
+      <h2 class="section-title">Technology we trust to build with.</h2>
+      <p class="section-subtitle">Every project we deliver is built on industry-leading platforms and frameworks chosen for performance, reliability, and long-term maintainability.</p>
+    </div>
+
+    <div class="tech-grid">
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/google" alt="Google" loading="lazy"><span class="tech-name">Google</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/laravel/FF2D20" alt="Laravel" loading="lazy"><span class="tech-name">Laravel</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/postgresql" alt="SQL" loading="lazy"><span class="tech-name">SQL Databases</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/supabase" alt="Supabase" loading="lazy"><span class="tech-name">Supabase</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/firebase" alt="Firebase" loading="lazy"><span class="tech-name">Firebase</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/wordpress" alt="WordPress" loading="lazy"><span class="tech-name">WordPress</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/github" alt="GitHub" loading="lazy"><span class="tech-name">GitHub</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/vercel" alt="Vercel" loading="lazy"><span class="tech-name">Vercel</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/wix" alt="Wix" loading="lazy"><span class="tech-name">Wix</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/anthropic" alt="Anthropic" loading="lazy"><span class="tech-name">Anthropic AI</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/googlegemini" alt="Gemini" loading="lazy"><span class="tech-name">Gemini</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/openai" alt="OpenAI" loading="lazy"><span class="tech-name">OpenAI</span></div>
+      <div class="tech-card reveal"><div class="tech-fallback">K</div><span class="tech-name">Kimi AI</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/drupal" alt="Drupal" loading="lazy"><span class="tech-name">Drupal</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/microsoftoffice" alt="Microsoft Office" loading="lazy"><span class="tech-name">MS Office</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/microsoftpowerapps" alt="Power Apps" loading="lazy"><span class="tech-name">Power Apps</span></div>
+      <div class="tech-card reveal"><img class="tech-logo" src="https://cdn.simpleicons.org/powerbi" alt="Power BI" loading="lazy"><span class="tech-name">Power BI</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Get in touch</span>
+      <h2 class="section-title">Let's build something for your business.</h2>
+      <p class="section-subtitle">We're based in Port Moresby and serve clients across Papua New Guinea. Reach out to discuss how we can help modernise your operations.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="map-wrapper reveal">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=147.1620%2C-9.4720%2C147.1980%2C-9.4400&amp;layer=mapnik&amp;marker=-9.4566%2C147.1818"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="JMK IT Solutions location – Downtown Port Moresby">
+        </iframe>
+        <div class="map-pin">
+          <div class="pin-icon"></div>
+          Downtown Port Moresby, NCD
+        </div>
+      </div>
+
+      <div class="contact-info">
+
+        <div class="contact-card reveal">
+          <div class="label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email
+          </div>
+          <div class="value"><a href="mailto:contact@jmkits.net">contact@jmkits.net</a></div>
+          <div class="sub">For project enquiries and partnerships</div>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Service Area
+          </div>
+          <div class="value">Papua New Guinea</div>
+          <div class="sub">Servicing clients nationwide, headquartered in NCD</div>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 7 12 13 21 7"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+            Postal
+          </div>
+          <div class="value">PO Box 311 Foodworld</div>
+          <div class="sub">Gordons, Port Moresby 121, Papua New Guinea</div>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Business Hours
+          </div>
+          <div class="value">Monday – Friday, 8:00 – 17:00</div>
+          <div class="sub">Project consultations available outside hours by appointment</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">JMK IT Solutions</span>
+    <span class="footer-meta">© 2026 JMK IT Solutions. All rights reserved. <span class="gold">·</span> Built in Papua New Guinea</span>
+  </div>
+</footer>
+
+<script>
+/* ─────────────────────────────────────────────
+   PARTICLE NETWORK (Hero background)
+───────────────────────────────────────────── */
+(function () {
+  const canvas = document.getElementById('particleCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  let width = 0, height = 0;
+  let particles = [];
+  let animationId;
+  const mouse = { x: null, y: null };
+
+  function resize() {
+    width = canvas.offsetWidth;
+    height = canvas.offsetHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(dpr, dpr);
+  }
+
+  function createParticles() {
+    const count = Math.min(80, Math.floor((width * height) / 14000));
+    particles = [];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        size: Math.random() * 1.6 + 0.8
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    const connectionDist = 130;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > width) p.vx *= -1;
+      if (p.y < 0 || p.y > height) p.vy *= -1;
+
+      // Particle dot
+      ctx.fillStyle = 'rgba(201, 160, 64, 0.55)';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Connections
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < connectionDist) {
+          const alpha = 0.18 * (1 - dist / connectionDist);
+          ctx.strokeStyle = `rgba(201, 160, 64, ${alpha})`;
+          ctx.lineWidth = 0.5;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      }
+
+      // Mouse interaction (cyan accent)
+      if (mouse.x !== null) {
+        const dx = p.x - mouse.x;
+        const dy = p.y - mouse.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 160) {
+          const alpha = 0.35 * (1 - dist / 160);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    animationId = requestAnimationFrame(draw);
+  }
+
+  function start() {
+    resize();
+    createParticles();
+    cancelAnimationFrame(animationId);
+    draw();
+  }
+
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(animationId);
+    start();
+  });
+
+  canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+  canvas.addEventListener('mouseleave', () => {
+    mouse.x = null;
+    mouse.y = null;
+  });
+
+  // Pause when offscreen
+  const heroSection = canvas.closest('.hero');
+  const visibilityObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        if (!animationId) draw();
+      } else {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    });
+  });
+  if (heroSection) visibilityObserver.observe(heroSection);
+
+  start();
+})();
+
+/* ─────────────────────────────────────────────
+   STICKY NAV BACKGROUND
+───────────────────────────────────────────── */
+(function () {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  const onScroll = () => {
+    if (window.scrollY > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* ─────────────────────────────────────────────
+   REVEAL ON SCROLL
+───────────────────────────────────────────── */
+(function () {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('visible'));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  els.forEach(el => observer.observe(el));
+})();
+
+/* ─────────────────────────────────────────────
+   SIMPLEICONS FALLBACK
+   If a brand logo fails to load, replace with monogram fallback.
+───────────────────────────────────────────── */
+(function () {
+  document.querySelectorAll('.tech-logo').forEach(img => {
+    img.addEventListener('error', function () {
+      const fallback = document.createElement('div');
+      fallback.className = 'tech-fallback';
+      const name = this.alt || '?';
+      fallback.textContent = name.charAt(0).toUpperCase();
+      this.replaceWith(fallback);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
